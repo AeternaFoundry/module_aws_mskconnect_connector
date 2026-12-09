@@ -98,6 +98,15 @@ resource "aws_mskconnect_connector" "mskconnect_connectors" {
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "worker_configuration" {
     for_each = each.value.worker_configuration != null ? [each.value.worker_configuration] : []
     content {

@@ -49,6 +49,10 @@ Optional:
                 - bucket (optional)
                 - enabled (required)
                 - prefix (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - worker_configuration (block):
         - arn (required)
         - revision (required)
@@ -117,6 +121,11 @@ EOT
           prefix  = optional(string)
         }))
       })
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
     worker_configuration = optional(object({
       arn      = string
